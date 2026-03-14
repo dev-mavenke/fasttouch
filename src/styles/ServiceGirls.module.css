@@ -1,0 +1,121 @@
+.page {
+  width: 100vw;
+  width: 100dvw;
+  margin-left: calc(-50vw + 50%);
+  position: relative;
+  left: 50%;
+  right: 50%;
+
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
+  padding: 140px 5% 160px;
+  background: linear-gradient(135deg, #0a001a 0%, #1a0028 100%);
+  color: white;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page h1 {
+  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-weight: 900;
+  margin: 0 0 1rem;
+  background: linear-gradient(120deg, #ff3366, #ff6b9d, #ff1493);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.6rem;
+  opacity: 0.9;
+  margin-bottom: 4rem;
+  color: #ff99cc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.card {
+  background: rgba(40,10,60,0.5);
+  border-radius: 28px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 70px rgba(255,51,102,0.4);
+}
+
+.photo {
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+}
+
+.info {
+  padding: 1.5rem;
+}
+
+.info h3 {
+  font-size: 1.8rem;
+  margin: 0 0 0.5rem;
+  color: #ff6b9d;
+}
+
+.info p {
+  opacity: 0.9;
+  margin: 0.5rem 0;
+}
+
+.online {
+  color: #00ff88;
+  font-weight: bold;
+}
+
+.backBtn {
+  display: inline-block;
+  margin-top: 2rem;
+  color: #ff6b9d;
+  font-size: 1.4rem;
+  text-decoration: none;
+  padding: 1rem 2.5rem;
+  border: 2px solid #ff6b9d;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+
+.backBtn:hover {
+  background: #ff3366;
+  color: white;
+}
+
+.loading {
+  font-size: 1.8rem;
+  padding: 200px 0;
+}
+
+/* Mobile – perfect fit */
+@media (max-width: 768px) {
+  .page {
+    padding: 120px 5% 140px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    height: 300px;
+  }
+}
