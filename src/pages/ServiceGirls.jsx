@@ -1,9 +1,7 @@
 // src/pages/ServiceGirls.jsx
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import styles from '../styles/ServiceGirls.module.css';
-import { db } from '../firebase/config';
-import { collection, getDocs, query, where } from 'firebase/firestore';
 
 const serviceNames = {
   "full-service": "Full Service",
@@ -35,33 +33,30 @@ export default function ServiceGirls() {
   useEffect(() => {
     const fetchGirls = async () => {
       try {
-        const q = query(
-          collection(db, "girls"),
-          where("approved", "==", true),
-          where("services", "array-contains", serviceName)
-        );
-        const snapshot = await getDocs(q);
-        const girlsList = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          mainPhoto: doc.data().photos && doc.data().photos.length > 0 ? doc.data().photos[0] : '/images/placeholder.jpg'
-        }));
-        setGirls(girlsList);
-        setLoading(false);
+        setLoading(true);
+        const response = await fetch(`/api/girls?service=${encodeURIComponent(serviceName)}`);
+        if (!response.ok) throw new Error('Profiles could not be loaded');
+        const { profiles } = await response.json();
+        setGirls(profiles.map((girl) => ({
+          ...girl,
+          mainPhoto: girl.photos?.[0] || '/images/placeholder.jpg',
+        })));
       } catch (err) {
         console.error(err);
+        setGirls([]);
+      } finally {
         setLoading(false);
       }
     };
     fetchGirls();
-  }, [slug]);
+  }, [serviceName]);
 
   if (loading) return <div className={styles.loading}>Loading girls...</div>;
 
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <h1>Girls Offering {serviceName}</h1>
+        <h1>Profiles offering {serviceName}</h1>
         <p className={styles.subtitle}>
           {girls.length} {girls.length === 1 ? 'girl offers' : 'girls offer'} this service
         </p>

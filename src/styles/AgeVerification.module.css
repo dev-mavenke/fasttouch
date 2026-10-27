@@ -104,3 +104,13 @@
     font-size: 1.2rem;
   }
 }
+
+.floatBtn { position: fixed; right: 20px; bottom: 20px; z-index: 9998; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-text); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; }
+.overlay { background: rgb(25 30 27 / 55%) !important; backdrop-filter: blur(3px) !important; }
+.popup { max-width: 440px !important; padding: 32px !important; border: 1px solid var(--color-border) !important; border-radius: 14px !important; background: #fff !important; box-shadow: var(--shadow) !important; animation: none !important; }
+.popup h2 { margin: 0 0 10px !important; color: var(--color-text) !important; font-size: 32px !important; font-weight: 650 !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; }
+.popup p { margin: 0 0 22px !important; color: var(--color-muted) !important; font-size: 15px !important; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.yes, .no { min-width: 0 !important; padding: 11px 16px !important; border: 1px solid var(--color-border) !important; border-radius: 8px !important; background: #fff !important; color: var(--color-text) !important; box-shadow: none !important; font-size: 14px !important; font-weight: 600 !important; transition: background 120ms ease; }
+.yes { border-color: var(--color-accent) !important; background: var(--color-accent) !important; color: #fff !important; }
+.yes:hover, .no:hover { transform: none !important; background: var(--color-accent-dark) !important; color: #fff !important; }

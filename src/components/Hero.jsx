@@ -13,7 +13,7 @@ const slides = [
   '/images/Hero-slides7.jpg',
   '/images/Hero-slides8.jpg',
   '/images/Hero-slides9.jpg',
-].filter(Boolean);
+];
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
@@ -30,14 +30,14 @@ export default function Hero() {
       {/* Left: Text */}
       <div className={styles.left}>
         <h1 className={styles.title}>
-          Welcome to Fast Touch <br />
-          <span className={styles.highlight}>Discover Hot, Classy & Sweet in Nairobi</span>
+          A quieter kind of night out.
+          <span className={styles.highlight}> Meet Nairobi’s independent providers.</span>
         </h1>
         <p className={styles.description}>
-          Petite, outgoing call girls from top universities — perfect for unforgettable nights in Westlands, Karen, Kileleshwa, or your hotel. Incall & outcall available 24/7. Discretion guaranteed.
+          Browse profiles, compare services, and make a booking directly. Incall and outcall appointments are available across Nairobi.
         </p>
         <Link to="/profiles" className={styles.cta}>
-          Browse Vibes
+          Browse profiles
         </Link>
       </div>
 
@@ -47,7 +47,7 @@ export default function Hero() {
           <img
             key={index}
             src={src}
-            alt={`Premium escort in Nairobi ${index + 1}`}
+            alt=""
             className={`${styles.slide} ${index === current ? styles.activeSlide : ''}`}
             loading="lazy"
           />

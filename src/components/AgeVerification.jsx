@@ -1,20 +1,14 @@
 // src/components/AgeVerification.jsx
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import styles from '../styles/AgeVerification.module.css';
 
 export default function AgeVerification() {
-  const [verified, setVerified] = useState(false);
+  const [verified, setVerified] = useState(() => sessionStorage.getItem('ageVerified') === 'true');
   const [showPopup, setShowPopup] = useState(false);
-
-  useEffect(() => {
-    if (sessionStorage.getItem('ageVerified') === 'true') {
-      setVerified(true);
-    }
-  }, []);
 
   const openBooking = () => {
     if (verified) {
-      document.getElementById('booking-trigger')?.click(); // triggers your original BookingForm popup
+      document.getElementById('open-booking-popup')?.click();
     } else {
       setShowPopup(true);
     }
@@ -24,7 +18,7 @@ export default function AgeVerification() {
     sessionStorage.setItem('ageVerified', 'true');
     setVerified(true);
     setShowPopup(false);
-    document.getElementById('booking-trigger')?.click(); // opens your original form
+    document.getElementById('open-booking-popup')?.click();
   };
 
   return (

@@ -1,9 +1,7 @@
 // src/pages/GirlProfile.jsx
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import styles from '../styles/GirlProfile.module.css';
-import { db } from '../firebase/config';
-import { doc, getDoc } from 'firebase/firestore';
 
 export default function GirlProfile() {
   const { id } = useParams();
@@ -13,16 +11,19 @@ export default function GirlProfile() {
   useEffect(() => {
     const fetchGirl = async () => {
       try {
-        const girlRef = doc(db, "girls", id);
-        const docSnap = await getDoc(girlRef);
-        if (docSnap.exists() && docSnap.data().approved) {
-          setGirl({ id: docSnap.id, ...docSnap.data() });
-        } else {
+        setLoading(true);
+        const response = await fetch(`/api/girls/${encodeURIComponent(id)}`);
+        if (response.status === 404) {
           setGirl(null);
+          return;
         }
-        setLoading(false);
+        if (!response.ok) throw new Error('Profile could not be loaded');
+        const { profile } = await response.json();
+        setGirl(profile);
       } catch (err) {
         console.error(err);
+        setGirl(null);
+      } finally {
         setLoading(false);
       }
     };

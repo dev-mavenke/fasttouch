@@ -3,9 +3,6 @@ import { usePaystackPayment } from 'react-paystack';
 import { FaWhatsapp, FaTimes } from 'react-icons/fa';
 import styles from '../styles/BookingForm.module.css';
 
-import { db } from '../firebase/config';
-import { collection, addDoc } from 'firebase/firestore';
-
 const girls = ['Aisha', 'Jamila', 'Nia', 'Maya', 'Lila', 'Sasha', 'Sophie'];
 const locations = ['Westlands', 'Karen', 'Kileleshwa', 'Lavington', 'CBD', 'Thika Road', 'Ruiru', 'Mombasa Road'];
 
@@ -19,8 +16,7 @@ export default function BookingForm() {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
 
-  // PAYSTACK LIVE PUBLIC KEY (from your dashboard)
-  const PAYSTACK_PUBLIC_KEY = "pk_test_key_here";
+  const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY || 'pk_test_key_here';
 
   const config = {
     reference: 'FASTTOUCH-' + Math.floor((Math.random() * 1000000000) + 1),
@@ -42,7 +38,6 @@ export default function BookingForm() {
 
   const initializePayment = usePaystackPayment(config);
 
-  // WHATSAPP BOOKING
   const sendBooking = (e) => {
     e.preventDefault();
     if (!name || !phone || !girl || !date || !time) {
@@ -65,7 +60,6 @@ export default function BookingForm() {
     resetForm();
   };
 
-  // PAYSTACK PAYMENT (with react-paystack)
   const payWithPaystack = (e) => {
     e.preventDefault();
     if (!name || !phone || !girl || !date || !time) {
@@ -75,21 +69,23 @@ export default function BookingForm() {
 
     const onSuccess = async (reference) => {
       try {
-        // Save the verified payment to Firebase Database
-        await addDoc(collection(db, "bookings"), {
-          name,
-          phone,
-          girl,
-          type,
-          location: type === 'Outcall' ? location : 'Incall',
-          date,
-          time,
-          paymentReference: reference.reference,
-          status: reference.status,
-          transactionId: reference.trans || reference.transaction,
-          amount: 5000,
-          createdAt: new Date()
+        const response = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            phone,
+            girl,
+            type,
+            location: type === 'Outcall' ? location : 'Incall',
+            date,
+            time,
+            paymentReference: reference.reference,
+            transactionId: reference.trans || reference.transaction,
+            amount: 5000,
+          }),
         });
+        if (!response.ok) throw new Error('Booking could not be saved');
 
         // Send WhatsApp with the verified Paid Reference
         const msg = `NEW PAID BOOKING 🔥\n\n` +

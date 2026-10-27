@@ -163,3 +163,19 @@
   transform: translateY(-8px);
   box-shadow: 0 28px 70px rgba(0,82,204,0.8);
 }
+
+.trigger { right: 20px !important; bottom: 20px !important; width: auto !important; height: 46px !important; padding: 0 16px !important; flex-direction: row !important; gap: 8px !important; border: 1px solid #d8dfda !important; border-radius: 9px !important; background: #fff !important; color: var(--color-text) !important; box-shadow: var(--shadow) !important; animation: none !important; font-size: 14px !important; font-weight: 600 !important; }
+.trigger:hover { transform: translateY(-1px) !important; }
+.trigger svg { color: var(--color-accent) !important; font-size: 18px; }
+.overlay { padding: 18px !important; background: rgb(25 30 27 / 48%) !important; backdrop-filter: blur(3px) !important; }
+.popup { width: min(100%, 520px) !important; padding: 30px !important; border: 1px solid var(--color-border) !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 18px 60px rgb(0 0 0 / 18%) !important; }
+.popup h2 { margin: 0 36px 22px 0 !important; color: var(--color-text) !important; text-align: left !important; font-size: 26px !important; font-weight: 650 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.close { top: 18px !important; right: 18px !important; color: var(--color-muted) !important; font-size: 20px !important; }
+.popup input, .popup select { width: 100% !important; margin: 0 0 12px !important; padding: 12px 13px !important; border: 1px solid var(--color-border) !important; border-radius: 8px !important; background: #fff !important; color: var(--color-text) !important; font-size: 14px !important; }
+.popup input::placeholder { color: #858b87 !important; }
+.toggle { gap: 8px !important; margin: 4px 0 14px !important; }
+.toggle button { padding: 10px !important; border: 1px solid var(--color-border) !important; border-radius: 8px !important; background: #fff !important; color: var(--color-muted) !important; font-size: 14px !important; font-weight: 500 !important; }
+.toggle button.active { border-color: var(--color-accent) !important; background: #eef1ef !important; color: var(--color-accent-dark) !important; box-shadow: none !important; }
+.submit, .paystackBtn { min-height: 46px !important; margin-top: 8px !important; padding: 11px 14px !important; border: 0 !important; border-radius: 8px !important; background: var(--color-accent) !important; color: #fff !important; box-shadow: none !important; font-size: 14px !important; font-weight: 600 !important; }
+.submit:hover, .paystackBtn:hover { transform: none !important; background: var(--color-accent-dark) !important; box-shadow: none !important; }
+@media (max-width: 480px) { .popup { padding: 24px 18px !important; border-radius: 12px !important; } .popup h2 { font-size: 23px !important; } .submit, .paystackBtn { font-size: 14px !important; } }

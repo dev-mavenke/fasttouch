@@ -1,10 +1,8 @@
 // src/components/Services.jsx
 import { Link } from 'react-router-dom';
 import styles from '../styles/Services.module.css';
-import { FaWhatsapp } from 'react-icons/fa';
 
 function Services() {
-  const phone = "+254107316236"; 
   const services = [
     { name: "Full Service", desc: "Everything you desire – no limits", price: "KSh 8,000 – 15,000/hr" },
     { name: "Anal Sex", desc: "Tight backdoor pleasure – fully prepared", price: "KSh 10,000 – 20,000/hr" },
@@ -25,34 +23,29 @@ function Services() {
     { name: "Webcam Sex", desc: "Naughty live video session", price: "KSh 3,000 – 6,000/session" },
   ];
 
-  const sendWhatsApp = (serviceName) => {
-    const message = `Hey baby 🔥 I'm interested in: *${serviceName}*\n\nCan you send photos, availability & exact rates tonight? 😈`;
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
     <section className={styles.services}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Our Exclusive Services</h1>
-        <p className={styles.subtitle}>Discreet • Verified • Available 24/7 in Nairobi & beyond</p>
-<div className={styles.grid}>
-  {services.map((s, i) => (
-    <Link 
-      key={i} 
-      to={`/service/${s.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`} 
-      className={styles.card}
-    >
-      <h3>{s.name}</h3>
-      <p className={styles.desc}>{s.desc}</p>
-      <p className={styles.price}>{s.price}</p>
-    </Link>
-  ))}
-</div>
+        <h1 className={styles.title}>Services</h1>
+        <p className={styles.subtitle}>Explore available services and profiles across Nairobi.</p>
+        <div className={styles.grid}>
+          {services.map((service) => (
+            <Link
+              key={service.name}
+              to={`/service/${service.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+              className={styles.card}
+            >
+              <h3>{service.name}</h3>
+              <p className={styles.desc}>{service.desc}</p>
+              <p className={styles.price}>{service.price}</p>
+            </Link>
+          ))}
+        </div>
 
         <div className={styles.bottom}>
-          <p>Serving Westlands • Karen • Kileleshwa • Lavington • CBD • Thika Road • Ruiru</p>
+          <p>Serving Westlands, Karen, Kileleshwa, Lavington, CBD, Thika Road, and Ruiru.</p>
           <Link to="/profiles" className={styles.bigbtn}>
-            Browse Girls Now
+            Browse profiles
           </Link>
         </div>
       </div>

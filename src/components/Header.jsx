@@ -1,19 +1,15 @@
 // src/components/Header.jsx
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import styles from '../styles/Header.module.css';
 
 function Header() {
-  const openBookingPopup = () => {
-    document.getElementById('open-booking-popup')?.click();
-  };
-
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
        
-        <a href="/" className={styles.logoLink}>
+        <Link to="/" className={styles.logoLink} aria-label="Fast Touch home">
           <img src="/logo.png" alt="Fast Touch" className={styles.logo} />
-        </a>
+        </Link>
 
         <ul className={styles.navList}>
           <li>
@@ -37,7 +33,7 @@ function Header() {
 
           <li>
             <NavLink to="/join" className={styles.goldBtn}>
-              Join as Escort
+              Join
             </NavLink>
           </li>
 

@@ -9,6 +9,41 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.header {
+  height: 72px;
+  background: rgb(255 255 255 / 95%);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+}
+.nav { height: 72px; max-width: 1200px; padding: 0 24px; }
+.logo { height: 38px; }
+.navList { gap: 6px; }
+.pinkBtn, .goldBtn {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.pinkBtn:hover, .pinkBtn.active, .goldBtn:hover, .goldBtn.active {
+  transform: none;
+  background: #eef1ef;
+  color: var(--color-text);
+  box-shadow: none;
+}
+.goldBtn { color: var(--color-accent-dark); font-weight: 600; }
+@media (max-width: 640px) {
+  .nav { height: 66px; padding: 0 14px; }
+  .logo { height: 32px; }
+  .navList { gap: 0; }
+  .pinkBtn, .goldBtn { height: 36px; padding: 0 9px; font-size: 13px; }
+}
+
 /* NAV */
 .nav {
   display: flex;
@@ -134,3 +169,12 @@
     padding: 0 0.9rem;
   }
 }
+
+.header { height: 72px !important; background: rgb(255 255 255 / 95%) !important; border-bottom: 1px solid var(--color-border) !important; backdrop-filter: blur(10px); }
+.nav { height: 72px !important; max-width: 1200px; padding: 0 24px !important; }
+.logo { height: 38px !important; }
+.navList { gap: 6px !important; }
+.pinkBtn, .goldBtn { height: 40px !important; padding: 0 14px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--color-muted) !important; box-shadow: none !important; font-size: 14px !important; font-weight: 500 !important; transition: background-color 120ms ease, color 120ms ease; }
+.pinkBtn:hover, .pinkBtn.active, .goldBtn:hover, .goldBtn.active { transform: none !important; background: #eef1ef !important; color: var(--color-text) !important; box-shadow: none !important; }
+.goldBtn { color: var(--color-accent-dark) !important; font-weight: 600 !important; }
+@media (max-width: 640px) { .nav { height: 66px !important; padding: 0 14px !important; } .logo { height: 32px !important; } .navList { gap: 0 !important; } .pinkBtn, .goldBtn { height: 36px !important; padding: 0 9px !important; font-size: 13px !important; } }

@@ -195,3 +195,24 @@
   line-height: 1.7;
   opacity: 0.95;
 }
+
+.page { width: 100% !important; margin: 0 !important; left: auto !important; right: auto !important; min-height: calc(100vh - 72px) !important; padding: 48px 24px 72px !important; background: var(--color-page) !important; color: var(--color-text) !important; }
+.container { max-width: 1120px; }
+.gridLayout { grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr) !important; gap: 34px !important; }
+.mainPhoto { max-height: 680px; border-radius: var(--radius) !important; box-shadow: none !important; background: #e8e9e6; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.galleryPhoto { width: 100%; height: 132px; border-radius: 8px !important; box-shadow: none !important; transition: none !important; }
+.detailsSection { gap: 18px !important; }
+.detailsSection h1 { margin: 0 !important; color: var(--color-text) !important; font-size: clamp(30px, 4vw, 42px) !important; font-weight: 650 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.location { color: var(--color-muted) !important; font-size: 15px !important; }
+.rates, .services, .stats, .message { padding: 20px !important; border: 1px solid var(--color-border) !important; border-radius: var(--radius) !important; background: #fff !important; }
+.rates h3, .services h3 { margin-bottom: 12px !important; color: var(--color-text) !important; font-size: 16px !important; font-weight: 600 !important; }
+.rates p { margin: 8px 0 !important; color: var(--color-muted) !important; font-size: 14px !important; }
+.serviceTags { gap: 8px !important; }
+.serviceTags span { padding: 6px 10px !important; border: 1px solid var(--color-border) !important; border-radius: 6px !important; background: #f7f7f5 !important; color: var(--color-text) !important; font-size: 13px; font-weight: 500 !important; }
+.bio { margin: 0 !important; color: var(--color-muted) !important; font-size: 15px !important; line-height: 1.65 !important; }
+.bookBtn { align-self: flex-start !important; padding: 12px 18px !important; border: 0 !important; border-radius: 8px !important; background: var(--color-accent) !important; color: #fff !important; box-shadow: none !important; font-size: 14px !important; font-weight: 600 !important; }
+.bookBtn:hover { transform: none !important; background: var(--color-accent-dark) !important; box-shadow: none !important; }
+.backBtn { margin-top: 28px !important; color: var(--color-muted) !important; font-size: 14px !important; }
+.notFound, .loading { padding: 90px 20px !important; color: var(--color-muted) !important; font-size: 16px !important; }
+@media (max-width: 992px) { .page { padding: 38px 18px 56px !important; } .gridLayout { grid-template-columns: 1fr !important; gap: 24px !important; } .bookBtn { align-self: stretch !important; width: 100% !important; } }

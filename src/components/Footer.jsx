@@ -1,19 +1,18 @@
-import { Link } from 'react-router-dom';
 import styles from '../styles/Footer.module.css';
 
 function Footer() {
   return (
     <footer className={styles.footer}>
       <p className={styles.copyright}>
-        Fast Touch © 2026 – Nairobi After Dark
+        © 2026 Fast Touch · Nairobi
       </p>
 
       <p className={styles.tagline}>
-        Good Girls Go To Heaven • Bad Girls Go To Mirema With Us
+        Browse profiles and services
       </p>
 
       <p className={styles.discreet}>
-        100% Discreet • Real Photos • Available Right Now
+        For adults 18 and over
       </p>
     </footer>
   );

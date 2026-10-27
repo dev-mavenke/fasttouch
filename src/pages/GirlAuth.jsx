@@ -1,11 +1,8 @@
 // src/pages/GirlAuth.jsx
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import styles from '../styles/GirlAuth.module.css';
-
-const auth = getAuth();
-const provider = new GoogleAuthProvider();
+import { authClient } from '../lib/auth';
 
 export default function GirlAuth() {
   const [isLogin, setIsLogin] = useState(true);
@@ -23,18 +20,14 @@ export default function GirlAuth() {
     setLoading(true);
 
     try {
-      if (isLogin) {
-        await signInWithEmailAndPassword(auth, email, password);
-        setSuccess('Login successful! Welcome back.');
-      } else {
-        await createUserWithEmailAndPassword(auth, email, password);
-        setSuccess('Registration successful! Complete your profile.');
-      }
-
-      // Redirect to RegisterGirl after success
-      setTimeout(() => navigate('/register-girl'), 1500);
+      const result = isLogin
+        ? await authClient.signIn.email({ email, password })
+        : await authClient.signUp.email({ email, password, name: email.split('@')[0] });
+      if (result.error) throw result.error;
+      setSuccess(isLogin ? 'Signed in.' : 'Account created. Complete your profile.');
+      navigate('/join');
     } catch (err) {
-      setError(err.message || 'Authentication failed');
+      setError(err.message || 'Authentication failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -44,11 +37,14 @@ export default function GirlAuth() {
     setLoading(true);
     setError('');
     try {
-      await signInWithPopup(auth, provider);
-      setSuccess('Google login successful! Complete your profile.');
-      setTimeout(() => navigate('/register-girl'), 1500);
+      const result = await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: `${window.location.origin}/join`,
+      });
+      if (result.error) throw result.error;
+      setSuccess('Continue with Google to finish signing in.');
     } catch (err) {
-      setError(err.message || 'Google login failed');
+      setError(err.message || 'Google sign-in is not available right now.');
     } finally {
       setLoading(false);
     }
@@ -57,7 +53,7 @@ export default function GirlAuth() {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <h1>{isLogin ? 'Girl Login' : 'Register as Girl'}</h1>
+        <h1>{isLogin ? 'Sign in' : 'Create an account'}</h1>
         <p className={styles.subtitle}>
           {isLogin ? 'Welcome back – access your dashboard' : 'Join Nairobi\'s #1 premium escort directory'}
         </p>
@@ -91,13 +87,12 @@ export default function GirlAuth() {
         </div>
 
         <button onClick={handleGoogleAuth} className={styles.googleBtn} disabled={loading}>
-          <img src="https://www.google.com/favicon.ico" alt="Google" className={styles.googleIcon} />
           Continue with Google
         </button>
 
-        <p className={styles.switch} onClick={() => setIsLogin(!isLogin)}>
+        <button type="button" className={styles.switch} onClick={() => setIsLogin(!isLogin)}>
           {isLogin ? 'New girl? Register here' : 'Already registered? Login here'}
-        </p>
+        </button>
       </div>
     </div>
   );

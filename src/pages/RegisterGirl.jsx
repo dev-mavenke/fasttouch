@@ -1,14 +1,9 @@
 // src/pages/RegisterGirl.jsx
-import { useState, useEffect } from 'react';
-import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import { useEffect, useState } from 'react';
 import styles from '../styles/RegisterGirl.module.css';
-import { db } from '../firebase/config';
-import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
-import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Link } from 'react-router-dom';
-
-const auth = getAuth();
-const storage = getStorage();
+import { authClient } from '../lib/auth';
+import { authenticatedFetch } from '../lib/api';
 
 const locations = ['Westlands', 'Karen', 'Kileleshwa', 'Lavington', 'CBD', 'Thika Road', 'Ruiru', 'Mombasa Road'];
 const servicesList = [
@@ -18,7 +13,8 @@ const servicesList = [
 ];
 
 export default function RegisterGirl() {
-  const [user, setUser] = useState(null);
+  const session = authClient.useSession();
+  const user = session.data?.user;
   const [profileExists, setProfileExists] = useState(false);
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
@@ -27,37 +23,37 @@ export default function RegisterGirl() {
   const [services, setServices] = useState([]);
   const [message, setMessage] = useState('');
   const [photos, setPhotos] = useState([]);
+  const [photoPreviews, setPhotoPreviews] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-        // Check if profile already exists
-        const q = query(collection(db, "girls"), where("email", "==", currentUser.email));
-        const snapshot = await getDocs(q);
-        if (!snapshot.empty) {
-          setProfileExists(true);
-        }
-      } else {
-        setUser(null);
-      }
-    });
-    return unsubscribe;
-  }, []);
+    const urls = photos.map((photo) => URL.createObjectURL(photo));
+    setPhotoPreviews(urls);
+    return () => urls.forEach((url) => URL.revokeObjectURL(url));
+  }, [photos]);
+
+  useEffect(() => {
+    if (!user?.email) return;
+    authenticatedFetch('/api/girls?mine=1')
+      .then((response) => response.json())
+      .then(({ exists }) => setProfileExists(exists))
+      .catch((err) => setError(err.message));
+  }, [user?.email]);
 
   const handleServiceChange = (s) => {
     setServices(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]);
   };
 
   const handlePhotoChange = (e) => {
-    const files = Array.from(e.target.files);
+    const files = Array.from(e.target.files || []);
     if (files.length + photos.length > 10) {
       alert('Maximum 10 photos allowed');
       return;
     }
     setPhotos(prev => [...prev, ...files]);
+    e.target.value = '';
   };
 
   const removePhoto = (index) => {
@@ -72,44 +68,57 @@ export default function RegisterGirl() {
     }
 
     setUploading(true);
+    setError('');
 
     try {
-      const photoUrls = [];
+      const photoKeys = [];
       for (const photo of photos) {
-        const photoRef = ref(storage, `applications/${Date.now()}-${photo.name}`);
-        await uploadBytes(photoRef, photo);
-        const url = await getDownloadURL(photoRef);
-        photoUrls.push(url);
+        const signed = await authenticatedFetch('/api/uploads', {
+          method: 'POST',
+          body: { contentType: photo.type },
+        }).then((response) => response.json());
+        const upload = await fetch(signed.uploadUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': photo.type },
+          body: photo,
+        });
+        if (!upload.ok) throw new Error('A photo could not be uploaded. Please try again.');
+        photoKeys.push(signed.key);
       }
 
-      await addDoc(collection(db, "girls"), {
+      await authenticatedFetch('/api/girls', {
+        method: 'POST',
+        body: {
         name,
         age: Number(age),
         location,
         phone,
         services,
         message: message || '',
-        photos: photoUrls,
-        email: user.email,
-        approved: false,
-        createdAt: new Date()
+          photos: photoKeys,
+        },
       });
 
       setSuccess(true);
-      alert('Profile submitted! Waiting for approval.');
+      setProfileExists(true);
+      setError('');
     } catch (err) {
-      alert('Error submitting – please try again');
       console.error(err);
+      setError(err.message || 'Unable to submit your profile. Please try again.');
     } finally {
       setUploading(false);
     }
   };
 
+  if (session.isPending) {
+    return <div className={styles.page}><div className={styles.container}>Checking your session…</div></div>;
+  }
+
   if (!user) {
     return (
       <div className={styles.page}>
         <div className={styles.container}>
-          <h1>Please Login First</h1>
+          <h1>Sign in to continue</h1>
           <p>You need to login to complete your profile</p>
           <Link to="/girl-auth" className={styles.loginLink}>Go to Login</Link>
         </div>
@@ -121,8 +130,8 @@ export default function RegisterGirl() {
     return (
       <div className={styles.page}>
         <div className={styles.container}>
-          <h1>Profile Already Submitted</h1>
-          <p>Your application is pending approval. We will contact you soon.</p>
+          <h1>{success ? 'Profile received' : 'Profile already submitted'}</h1>
+          <p>{success ? 'Your application is awaiting review.' : 'Your application is pending approval. We will contact you soon.'}</p>
         </div>
       </div>
     );
@@ -131,12 +140,13 @@ export default function RegisterGirl() {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <h1>Complete Your Profile</h1>
+        <h1>Complete your profile</h1>
         <p className={styles.subtitle}>
           Welcome {user.email}! Fill the details to join the directory
         </p>
 
         {success && <p className={styles.success}>Profile submitted! Waiting for approval.</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
 
         <form onSubmit={submitApplication} className={styles.form}>
           <input placeholder="Your Name" value={name} onChange={e => setName(e.target.value)} required />
@@ -163,11 +173,11 @@ export default function RegisterGirl() {
 
           <div className={styles.uploadSection}>
             <label>Upload Photos (max 10)</label>
-            <input type="file" accept="image/*" multiple onChange={handlePhotoChange} required />
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Upload up to ten profile photos" multiple onChange={handlePhotoChange} required />
             <div className={styles.preview}>
               {photos.map((photo, i) => (
                 <div key={i} className={styles.previewItem}>
-                  <img src={URL.createObjectURL(photo)} alt="preview" />
+                  <img src={photoPreviews[i]} alt={`${photo.name} preview`} />
                   <button type="button" onClick={() => removePhoto(i)}>×</button>
                 </div>
               ))}

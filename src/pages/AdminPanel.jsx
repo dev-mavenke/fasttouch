@@ -1,56 +1,73 @@
 // src/pages/AdminPanel.jsx
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
 import styles from '../styles/AdminPanel.module.css';
-import { db } from '../firebase/config';
-import { collection, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore';
-
-const ADMIN_PASSWORD = "fasttouchadmin2025"; 
+const endpoint = '/api/admin/girls';
 export default function AdminPanel() {
   const [password, setPassword] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [authenticating, setAuthenticating] = useState(false);
+  const [error, setError] = useState('');
+
+  const fetchApplications = useCallback(async () => {
+    try {
+      const response = await fetch(endpoint, { headers: { 'x-admin-password': password } });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to load applications.');
+      setApplications(result.applications);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [password]);
 
   useEffect(() => {
-    if (authenticated) {
-      fetchApplications();
-    }
-  }, [authenticated]);
-
-  const fetchApplications = async () => {
-    try {
-      const snapshot = await getDocs(collection(db, "girls"));
-      const apps = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      setApplications(apps);
-      setLoading(false);
-    } catch (err) {
-      console.error(err);
-      setLoading(false);
-    }
-  };
+    if (authenticated) fetchApplications();
+  }, [authenticated, fetchApplications]);
 
   const login = (e) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
+    setError('');
+    setAuthenticating(true);
+    fetch('/api/admin/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    }).then(async (response) => {
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to sign in.');
       setAuthenticated(true);
-    } else {
-      alert('Wrong password');
-    }
+    }).catch((err) => setError(err.message)).finally(() => setAuthenticating(false));
   };
 
   const approve = async (id) => {
-    await updateDoc(doc(db, "girls", id), { approved: true });
-    fetchApplications();
+    await updateProfile(id, { approved: true });
   };
 
   const reject = async (id) => {
     if (window.confirm('Reject and delete this application?')) {
-      await deleteDoc(doc(db, "girls", id));
-      fetchApplications();
+      await updateProfile(id, {}, 'DELETE');
+    }
+  };
+
+  const updateProfile = async (id, values, method = 'PATCH') => {
+    try {
+      const response = await fetch(endpoint, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': password,
+        },
+        body: JSON.stringify({ id, ...values }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to update application.');
+      setError('');
+      await fetchApplications();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -67,7 +84,8 @@ export default function AdminPanel() {
               onChange={e => setPassword(e.target.value)}
               required
             />
-            <button type="submit">Login</button>
+            {error && <p className={styles.error} role="alert">{error}</p>}
+            <button type="submit" disabled={authenticating}>{authenticating ? 'Signing in…' : 'Sign in'}</button>
           </form>
         </div>
       </div>
@@ -82,7 +100,7 @@ export default function AdminPanel() {
         <div className={styles.header}>
           <h1>Admin Panel</h1>
           <p>Applications: {applications.length} | Approved: {applications.filter(a => a.approved).length}</p>
-          <button onClick={() => setAuthenticated(false)} className={styles.logoutBtn}>Logout</button>
+          <button onClick={() => { setAuthenticated(false); setPassword(''); setApplications([]); setLoading(true); setError(''); }} className={styles.logoutBtn}>Sign out</button>
         </div>
 
         {applications.length === 0 ? (

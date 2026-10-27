@@ -181,3 +181,25 @@
   font-size: 1.2rem;
   cursor: pointer;
 }
+
+.page { width: 100% !important; margin: 0 !important; left: auto !important; right: auto !important; min-height: calc(100vh - 72px) !important; padding: 54px 20px 72px !important; background: var(--color-page) !important; color: var(--color-text) !important; }
+.container { max-width: 780px !important; }
+.page h1 { margin: 0 0 8px !important; color: var(--color-text) !important; font-size: clamp(28px, 4vw, 38px) !important; font-weight: 650 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.subtitle { margin-bottom: 24px !important; color: var(--color-muted) !important; font-size: 15px !important; }
+.form { padding: 26px !important; border: 1px solid var(--color-border) !important; border-radius: 14px !important; background: #fff !important; box-shadow: var(--shadow) !important; backdrop-filter: none !important; }
+.form input, .form select, .form textarea { width: 100% !important; margin: 0 0 12px !important; padding: 12px !important; border: 1px solid var(--color-border) !important; border-radius: 8px !important; background: #fff !important; color: var(--color-text) !important; font-size: 14px !important; }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--color-accent) !important; background: #fff !important; box-shadow: 0 0 0 3px rgb(82 107 96 / 12%) !important; }
+.form input::placeholder, .form textarea::placeholder { color: #858b87 !important; }
+.services { margin: 18px 0 !important; }
+.services p { color: var(--color-text) !important; font-size: 14px !important; font-weight: 600; text-align: left !important; }
+.checkboxGrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; gap: 8px !important; }
+.checkbox { color: var(--color-text); font-size: 13px !important; }
+.checkbox input { width: auto !important; margin: 0 8px 0 0 !important; accent-color: var(--color-accent) !important; }
+.uploadSection label { color: var(--color-text) !important; font-size: 14px !important; font-weight: 600; }
+.uploadSection input { border: 1px solid var(--color-border) !important; border-radius: 8px !important; background: #fff !important; }
+.submitBtn { margin-top: 12px !important; padding: 12px !important; border: 0 !important; border-radius: 8px !important; background: var(--color-accent) !important; color: #fff !important; box-shadow: none !important; font-size: 14px !important; font-weight: 600 !important; }
+.submitBtn:hover { transform: none !important; background: var(--color-accent-dark) !important; box-shadow: none !important; }
+.success { color: var(--color-accent-dark); font-size: 14px; }
+.error { color: #a43b3b; font-size: 14px; }
+.loginLink { display: inline-flex; margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--color-accent); color: #fff; font-size: 14px; }
+@media (max-width: 768px) { .page { padding: 38px 18px 56px !important; } .form { padding: 20px !important; } }
