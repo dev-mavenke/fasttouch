@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { usePaystackPayment } from 'react-paystack';
 import { FaWhatsapp, FaTimes } from 'react-icons/fa';
 import styles from '../styles/BookingForm.module.css';
+import { apiUrl } from '../lib/api';
 
 const girls = ['Aisha', 'Jamila', 'Nia', 'Maya', 'Lila', 'Sasha', 'Sophie'];
 const locations = ['Westlands', 'Karen', 'Kileleshwa', 'Lavington', 'CBD', 'Thika Road', 'Ruiru', 'Mombasa Road'];
@@ -69,7 +70,7 @@ export default function BookingForm() {
 
     const onSuccess = async (reference) => {
       try {
-        const response = await fetch('/api/bookings', {
+        const response = await fetch(apiUrl('/api/bookings'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

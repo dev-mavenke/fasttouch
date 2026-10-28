@@ -2,6 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import styles from '../styles/GirlProfile.module.css';
+import { apiUrl } from '../lib/api';
 
 export default function GirlProfile() {
   const { id } = useParams();
@@ -12,7 +13,7 @@ export default function GirlProfile() {
     const fetchGirl = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`/api/girls/${encodeURIComponent(id)}`);
+        const response = await fetch(apiUrl(`/api/girls/${encodeURIComponent(id)}`));
         if (response.status === 404) {
           setGirl(null);
           return;

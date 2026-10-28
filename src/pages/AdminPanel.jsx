@@ -1,7 +1,8 @@
 // src/pages/AdminPanel.jsx
 import { useCallback, useEffect, useState } from 'react';
 import styles from '../styles/AdminPanel.module.css';
-const endpoint = '/api/admin/girls';
+import { apiUrl } from '../lib/api';
+const endpoint = apiUrl('/api/admin/girls');
 export default function AdminPanel() {
   const [password, setPassword] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
@@ -31,7 +32,7 @@ export default function AdminPanel() {
     e.preventDefault();
     setError('');
     setAuthenticating(true);
-    fetch('/api/admin/session', {
+    fetch(apiUrl('/api/admin/session'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),

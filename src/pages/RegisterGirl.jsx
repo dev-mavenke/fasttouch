@@ -50,6 +50,7 @@ export default function RegisterGirl() {
     const files = Array.from(e.target.files || []);
     if (files.length + photos.length > 10) {
       alert('Maximum 10 photos allowed');
+      e.target.value = '';
       return;
     }
     setPhotos(prev => [...prev, ...files]);
@@ -173,7 +174,12 @@ export default function RegisterGirl() {
 
           <div className={styles.uploadSection}>
             <label>Upload Photos (max 10)</label>
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Upload up to ten profile photos" multiple onChange={handlePhotoChange} required />
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Upload up to ten profile photos" multiple onChange={handlePhotoChange} />
+            <output aria-live="polite">
+              {photos.length === 0
+                ? 'No files selected'
+                : `${photos.length} ${photos.length === 1 ? 'file' : 'files'} selected: ${photos.map((photo) => photo.name).join(', ')}`}
+            </output>
             <div className={styles.preview}>
               {photos.map((photo, i) => (
                 <div key={i} className={styles.previewItem}>

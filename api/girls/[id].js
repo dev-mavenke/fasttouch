@@ -9,7 +9,7 @@ export default async function handler(request, response) {
 
   const [girl] = await sql`
     SELECT id, name, age, location, services, message, photos
-    FROM girls WHERE id = ${request.query.id} AND approved = TRUE
+    FROM girls WHERE id = ${request.params?.id ?? request.query.id} AND approved = TRUE
   `;
   if (!girl) return response.status(404).json({ error: 'Profile not found' });
 

@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import styles from '../styles/Profiles.module.css';
+import { apiUrl } from '../lib/api';
 
 function Profiles() {
   const [girls, setGirls] = useState([]);
@@ -10,7 +11,7 @@ function Profiles() {
   useEffect(() => {
     const fetchGirls = async () => {
       try {
-        const response = await fetch('/api/girls');
+        const response = await fetch(apiUrl('/api/girls'));
         if (!response.ok) throw new Error('Profiles could not be loaded');
         const { profiles } = await response.json();
         setGirls(profiles.map((girl) => ({

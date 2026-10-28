@@ -2,6 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import styles from '../styles/ServiceGirls.module.css';
+import { apiUrl } from '../lib/api';
 
 const serviceNames = {
   "full-service": "Full Service",
@@ -34,7 +35,7 @@ export default function ServiceGirls() {
     const fetchGirls = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`/api/girls?service=${encodeURIComponent(serviceName)}`);
+        const response = await fetch(apiUrl(`/api/girls?service=${encodeURIComponent(serviceName)}`));
         if (!response.ok) throw new Error('Profiles could not be loaded');
         const { profiles } = await response.json();
         setGirls(profiles.map((girl) => ({
