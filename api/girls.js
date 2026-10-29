@@ -9,8 +9,12 @@ export default async function handler(request, response) {
     if (mine === '1') {
       const user = await requireUser(request);
       if (!user?.email) return response.status(401).json({ error: 'Sign in required' });
-      const [profile] = await sql`SELECT id FROM girls WHERE email = ${user.email} LIMIT 1`;
-      return response.status(200).json({ exists: Boolean(profile) });
+      const [profile] = await sql`SELECT id, name, age, location, phone, services, message, photos FROM girls WHERE email = ${user.email} LIMIT 1`;
+      if (!profile) return response.status(200).json({ exists: false });
+      return response.status(200).json({
+        exists: true,
+        profile: { ...profile, photos: await Promise.all(profile.photos.map(async (key) => ({ key, url: await photoUrl(key) }))) },
+      });
     }
 
     const rows = service

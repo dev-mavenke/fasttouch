@@ -21,11 +21,11 @@ export default function GirlAuth() {
 
     try {
       const result = isLogin
-        ? await authClient.signIn.email({ email, password })
+        ? await authClient.signIn.email({ email, password, rememberMe: true })
         : await authClient.signUp.email({ email, password, name: email.split('@')[0] });
       if (result.error) throw result.error;
       setSuccess(isLogin ? 'Signed in.' : 'Account created. Complete your profile.');
-      navigate('/join');
+      navigate(isLogin ? '/my-profile' : '/join');
     } catch (err) {
       setError(err.message || 'Authentication failed. Please try again.');
     } finally {
@@ -39,7 +39,7 @@ export default function GirlAuth() {
     try {
       const result = await authClient.signIn.social({
         provider: 'google',
-        callbackURL: `${window.location.origin}/join`,
+        callbackURL: `${window.location.origin}${isLogin ? '/my-profile' : '/join'}`,
       });
       if (result.error) throw result.error;
       setSuccess('Continue with Google to finish signing in.');

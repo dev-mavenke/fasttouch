@@ -12,6 +12,8 @@ import ServiceGirls from './pages/ServiceGirls';
 import GirlAuth from './pages/GirlAuth';
 import AdminPanel from './pages/AdminPanel';
 import AgeVerification from './components/AgeVerification';
+import MyProfile from './pages/MyProfile';
+import GirlSettings from './pages/GirlSettings';
 function App() {
   return (
     <BrowserRouter>
@@ -27,6 +29,8 @@ function App() {
             <Route path="/girl/:id" element={<GirlProfile />} />
             <Route path="/service/:slug" element={<ServiceGirls />} />
             <Route path="/girl-auth" element={<GirlAuth />} />
+            <Route path="/my-profile" element={<MyProfile />} />
+            <Route path="/settings" element={<GirlSettings />} />
             <Route path="/admin" element={<AdminPanel />} />
             <Route path="/ageverification" element={<AgeVerification />} />
             <Route path="*" element={<Hero />} />
